@@ -1,0 +1,19 @@
+pkgbase = bettea-note-bin
+	pkgdesc = Encrypted Local Thought Journal & Knowledge Vault with Dynamic Theming
+	pkgver = 3.7.0
+	pkgrel = 1
+	url = https://github.com/baanbhaba/bettea-note
+	arch = x86_64
+	license = MIT
+	provides = note
+	provides = note-gui
+	provides = bettea-note
+	conflicts = note-git
+	source_x86_64 = bettea-note-bin-3.7.0::https://github.com/baanbhaba/bettea-note/releases/download/v3.7.0/bettea-note-linux-x86_64
+	source_x86_64 = note.png::https://raw.githubusercontent.com/baanbhaba/bettea-note/main/assets/note.png
+	source_x86_64 = note.desktop::https://raw.githubusercontent.com/baanbhaba/bettea-note/main/desktop/note.desktop
+	sha256sums_x86_64 = SKIP
+	sha256sums_x86_64 = SKIP
+	sha256sums_x86_64 = SKIP
+
+pkgname = bettea-note-bin
