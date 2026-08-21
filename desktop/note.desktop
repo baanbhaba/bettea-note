@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Note
+GenericName=Journal & Markdown Editor
+Comment=Encrypted Local Thought Journal & Knowledge Vault
+Exec=/home/baanbhaba/.local/bin/note
+Icon=note
+Categories=Utility;TextEditor;Office;
+Keywords=journal;notes;markdown;vim;thoughts;
+Terminal=false
+StartupNotify=true
+StartupWMClass=Note

@@ -1,0 +1,20 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# PyInstaller / build outputs
+build/
+dist/
+*.spec
+*.pkg
+/tmp/
+
+# User data (never commit personal notes or configs)
+.note_data
+note_data.json
+note_vault.json
+config.json
+.DS_Store
+Thumbs.db
