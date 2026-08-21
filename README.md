@@ -39,7 +39,7 @@ Download the pre-compiled executable for your platform from the [latest release]
 ```bash
 git clone https://github.com/baanbhaba/bettea-note.git
 cd bettea-note
-./install.sh
+./installer/install.sh
 ```
 
 #### Windows (From Source)
@@ -47,7 +47,7 @@ cd bettea-note
 ```cmd
 git clone https://github.com/baanbhaba/bettea-note.git
 cd bettea-note
-install.bat
+installer\install.bat
 ```
 
 #### Arch Linux (AUR)
@@ -73,7 +73,7 @@ Configs and active theme settings are persisted in standard XDG / LocalAppData d
 ### Uninstallation
 
 ```bash
-./uninstall.sh
+./installer/uninstall.sh
 ```
 
 ---

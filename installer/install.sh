@@ -13,30 +13,31 @@ ICON_DIR="${PREFIX}/share/icons"
 HICOLOR_DIR="${PREFIX}/share/icons/hicolor/512x512/apps"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-echo "⚡ Installing ${DISPLAY_NAME}..."
+echo "Installing ${DISPLAY_NAME}..."
 
 # 1. Create target directories
 FONT_DIR="${PREFIX}/share/fonts"
 mkdir -p "${BIN_DIR}" "${APP_DIR}" "${ICON_DIR}" "${HICOLOR_DIR}" "${FONT_DIR}"
 
 # 2. Install executable binary
-if [ -f "${SCRIPT_DIR}/bin/note" ]; then
-    install -m 755 "${SCRIPT_DIR}/bin/note" "${BIN_DIR}/note"
-    install -m 755 "${SCRIPT_DIR}/bin/note" "${BIN_DIR}/note-gui"
+if [ -f "${ROOT_DIR}/bin/note" ]; then
+    install -m 755 "${ROOT_DIR}/bin/note" "${BIN_DIR}/note"
+    install -m 755 "${ROOT_DIR}/bin/note" "${BIN_DIR}/note-gui"
 else
-    echo "❌ Error: Could not find ${SCRIPT_DIR}/bin/note"
+    echo "Error: Could not find ${ROOT_DIR}/bin/note"
     exit 1
 fi
 
 # 3. Install icons and bundled fonts
-if [ -f "${SCRIPT_DIR}/assets/note.png" ]; then
-    install -m 644 "${SCRIPT_DIR}/assets/note.png" "${ICON_DIR}/note.png"
-    install -m 644 "${SCRIPT_DIR}/assets/note.png" "${HICOLOR_DIR}/note.png"
+if [ -f "${ROOT_DIR}/assets/note.png" ]; then
+    install -m 644 "${ROOT_DIR}/assets/note.png" "${ICON_DIR}/note.png"
+    install -m 644 "${ROOT_DIR}/assets/note.png" "${HICOLOR_DIR}/note.png"
 fi
 
-if [ -d "${SCRIPT_DIR}/assets/fonts" ]; then
-    cp -r "${SCRIPT_DIR}/assets/fonts/"* "${FONT_DIR}/" 2>/dev/null || true
+if [ -d "${ROOT_DIR}/assets/fonts" ]; then
+    cp -r "${ROOT_DIR}/assets/fonts/"* "${FONT_DIR}/" 2>/dev/null || true
     command -v fc-cache >/dev/null 2>&1 && fc-cache -f "${FONT_DIR}" || true
 fi
 
