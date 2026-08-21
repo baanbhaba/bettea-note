@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Bettea Note</string>
-    <string name="title_activity_main">Bettea Note</string>
-    <string name="package_name">com.baanbhaba.note</string>
-    <string name="custom_url_scheme">com.baanbhaba.note</string>
-</resources>
