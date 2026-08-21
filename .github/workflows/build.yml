@@ -6,8 +6,11 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-linux-appimage:
+  build-linux:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,13 +23,14 @@ jobs:
           pip install PyQt5 pyinstaller
       - name: Build Standalone Binary
         run: |
-          pyinstaller --onefile --windowed --name note-linux-x86_64 bin/note
-      - uses: actions/upload-artifact@v4
+          pyinstaller --onefile --windowed --name bettea-note-linux-x86_64 bin/note
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
         with:
-          name: note-linux-x86_64
-          path: dist/note-linux-x86_64
+          files: dist/bettea-note-linux-x86_64
 
-  build-windows-exe:
+  build-windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,13 +43,14 @@ jobs:
           pip install PyQt5 pyinstaller
       - name: Build Windows .exe
         run: |
-          pyinstaller --onefile --windowed --name Note-Windows-x64 --icon=assets/note.png bin/note
-      - uses: actions/upload-artifact@v4
+          pyinstaller --onefile --windowed --name bettea-note-windows-x64 bin/note
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
         with:
-          name: Note-Windows-x64.exe
-          path: dist/Note-Windows-x64.exe
+          files: dist/bettea-note-windows-x64.exe
 
-  build-macos-dmg:
+  build-macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,10 +61,12 @@ jobs:
       - name: Install dependencies
         run: |
           pip install PyQt5 pyinstaller
-      - name: Build macOS .app
+      - name: Build macOS Binary & App
         run: |
-          pyinstaller --onefile --windowed --name Note-macOS --osx-bundle-identifier com.baanbhaba.note bin/note
-      - uses: actions/upload-artifact@v4
+          pyinstaller --onefile --windowed --name bettea-note-macos --osx-bundle-identifier com.baanbhaba.betteanote bin/note
+          cd dist && zip -r bettea-note-macos.zip bettea-note-macos.app || zip -r bettea-note-macos.zip bettea-note-macos
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
         with:
-          name: Note-macOS
-          path: dist/Note-macOS.app
+          files: dist/bettea-note-macos.zip
